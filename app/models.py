@@ -504,7 +504,7 @@ class Alert(Base):
     department_id = Column(Integer, ForeignKey("departments.id"))
     is_read = Column(Boolean, default=False)
     read_at = Column(DateTime(timezone=True))
-    metadata = Column(JSON)
+    extra_data = Column(JSON)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
     recipient = relationship("User", back_populates="received_alerts")
